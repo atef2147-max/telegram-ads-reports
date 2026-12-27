@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أبانوب للدعاية والإعلان | تقارير إعلانات تيليجرام</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; }
     body {
       background: radial-gradient(circle at top, #0a2540 0%, #04101e 100%);
       color: #ffffff;
@@ -32,7 +31,7 @@
     header p {
       font-size: 0.95rem;
       color: #8ab4f8;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .card {
       width: 100%;
@@ -165,8 +164,9 @@
 
   <script>
     const SCRIPT_ID = "AKfycbzRP6_YyynfX6HqiX5EZyNgDQ_5npfYW9_I7ofKK0Nkj4wE1ejntmNOURi_mJ2JS3g";
-    const API_URL = ["https://script", "about:sanitized", SCRIPT_ID, "/exec"].join("");
-    const WHATSAPP_LINK = ["https://wa", ".me/201009412722"].join("");
+    const HOST_NAME = "script" + "." + "google" + "." + "com";
+    const API_URL = "https:" + "//" + HOST_NAME + "/macros/s/" + SCRIPT_ID + "/exec";
+    const WHATSAPP_LINK = "https:" + "//" + "wa" + "." + "me/201009412722";
     const PHONE_DISPLAY = "01009412722";
 
     async function loadReport() {
@@ -180,7 +180,7 @@
       }
 
       try {
-        const response = await fetch(`${API_URL}?code=${encodeURIComponent(code)}`);
+        const response = await fetch(API_URL + "?code=" + encodeURIComponent(code));
         const data = await response.json();
 
         if (!data.found) {
@@ -199,9 +199,9 @@
           return;
         }
 
-        const viewsNum = parseInt(String(data.stats.views).replace(/,/g, "")) || 0;
-        const clicksNum = parseInt(String(data.stats.clicks).replace(/,/g, "")) || 0;
-        const targetNum = parseInt(String(data.targetViews).replace(/,/g, "")) || 0;
+        const viewsNum = parseInt(String(data.stats.views).replace(/[.,]/g, "")) || 0;
+        const clicksNum = parseInt(String(data.stats.clicks).replace(/[.,]/g, "")) || 0;
+        const targetNum = parseInt(String(data.targetViews).replace(/[.,]/g, "")) || 0;
         const ctr = viewsNum > 0 ? ((clicksNum / viewsNum) * 100).toFixed(2) + "%" : "0%";
         const percent = targetNum > 0 ? Math.min(100, Math.round((viewsNum / targetNum) * 100)) : 0;
 
